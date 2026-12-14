@@ -1,0 +1,469 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-canvas-raised: var(--canvas-raised);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-elevated: var(--elevated);
+  --color-inset: var(--inset);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-blue: var(--blue);
+  --color-blue-soft: var(--blue-soft);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, monospace;
+  --shadow-panel: var(--panel-shadow);
+}
+
+:root {
+  --canvas: #f4f7fb;
+  --canvas-raised: #eef3f9;
+  --surface: #ffffff;
+  --surface-raised: #fbfdff;
+  --elevated: #f1f5fa;
+  --inset: #edf2f8;
+  --line: #dfe7f1;
+  --line-strong: #cad7e6;
+  --ink: #0d1a2c;
+  --muted: #52637a;
+  --faint: #7d8da2;
+  --accent: #0784c7;
+  --accent-strong: #036aa4;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6f4fd;
+  --success: #047857;
+  --success-soft: #e6f7ef;
+  --warning: #a16207;
+  --warning-soft: #fef6e4;
+  --danger: #be123c;
+  --danger-soft: #fdeef2;
+  --violet: #6d28d9;
+  --violet-soft: #f2edff;
+  --blue: #1d4ed8;
+  --blue-soft: #eaf0ff;
+  --panel-shadow: 0 1px 2px rgba(13, 26, 44, 0.04),
+    0 12px 28px -26px rgba(13, 26, 44, 0.22);
+  --grid-line: rgba(13, 26, 44, 0.055);
+}
+
+.dark {
+  --canvas: #070c16;
+  --canvas-raised: #0a111d;
+  --surface: #0b1422;
+  --surface-raised: #0d1828;
+  --elevated: #111e31;
+  --inset: #08111d;
+  --line: #1a2a40;
+  --line-strong: #273a54;
+  --ink: #e8eef7;
+  --muted: #94a5bb;
+  --faint: #65778f;
+  --accent: #38bdf8;
+  --accent-strong: #67cdfb;
+  --accent-ink: #04121f;
+  --accent-soft: rgba(56, 189, 248, 0.1);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.1);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.1);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.1);
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, 0.1);
+  --blue: #60a5fa;
+  --blue-soft: rgba(96, 165, 250, 0.1);
+  --panel-shadow: 0 1px 0 rgba(255, 255, 255, 0.025),
+    0 18px 44px -32px rgba(0, 0, 0, 0.7);
+  --grid-line: rgba(148, 163, 184, 0.055);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 26%, transparent);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 75%, transparent);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: var(--panel-shadow);
+  }
+
+  .panel-raised {
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface-raised);
+    box-shadow: var(--panel-shadow);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-feature-settings: "zero" 0;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .micro-label {
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--faint);
+  }
+
+  .hairline {
+    height: 1px;
+    background: var(--line);
+  }
+
+  .app-grid {
+    background-image:
+      radial-gradient(
+        1100px 560px at 82% -8%,
+        color-mix(in srgb, var(--accent) 7%, transparent),
+        transparent 62%
+      ),
+      radial-gradient(
+        760px 420px at 4% 18%,
+        color-mix(in srgb, var(--violet) 5%, transparent),
+        transparent 60%
+      );
+  }
+
+  .lab-grid {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .lab-grid::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black, transparent 78%);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .scanline {
+    position: relative;
+  }
+
+  .scanline::after {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    content: "";
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--accent) 55%, transparent),
+      transparent
+    );
+    animation: scan 3.2s ease-in-out infinite;
+    opacity: 0.55;
+  }
+
+  .live-dot {
+    position: relative;
+    display: inline-flex;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--success);
+  }
+
+  .live-dot::after {
+    position: absolute;
+    inset: -3px;
+    content: "";
+    border-radius: 999px;
+    border: 1px solid var(--success);
+    opacity: 0.4;
+    animation: live-pulse 2.4s ease-out infinite;
+  }
+
+  .code-scroll {
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(140px);
+  }
+}
+
+@keyframes live-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  80%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--elevated);
+}
+
+.skeleton::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--ink) 5%, transparent),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.reduce-motion {
+  scroll-behavior: auto;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Shiki syntax highlighting surface */
+.shiki {
+  background: transparent !important;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  tab-size: 4;
+}
+
+.shiki code {
+  display: block;
+  min-width: max-content;
+}
+
+.shiki .line {
+  display: inline-block;
+  width: 100%;
+  padding-inline: 1rem 1.5rem;
+  min-height: 1.65em;
+}
+
+.shiki .line.highlighted-line {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.shiki .line.soft-highlighted-line {
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+/* Solidity explorer source view with gutter line numbers */
+.source-code {
+  counter-reset: source-line;
+  background:
+    linear-gradient(90deg, var(--inset) 0, var(--inset) 3.4rem, transparent 3.4rem),
+    var(--surface);
+}
+
+.source-code .shiki {
+  font-size: 0.775rem;
+  line-height: 1.7;
+}
+
+.source-code .shiki code {
+  padding-block: 0.75rem;
+}
+
+.source-code .shiki .line {
+  position: relative;
+  padding-left: 4.1rem;
+  padding-right: 1.5rem;
+  min-height: 1.7em;
+}
+
+.source-code .shiki .line::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.55rem;
+  text-align: right;
+  counter-increment: source-line;
+  content: counter(source-line);
+  color: var(--faint);
+  opacity: 0.55;
+  font-size: 0.68rem;
+  line-height: 1.95;
+  pointer-events: none;
+  user-select: none;
+}
+
+.source-code .shiki .line.highlighted-line::before {
+  color: var(--accent);
+  opacity: 0.95;
+  font-weight: 600;
+}
+
+.source-code .shiki .line.highlighted-line {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.source-code .shiki .line.soft-highlighted-line {
+  background: color-mix(in srgb, var(--accent) 17%, transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+@media (max-width: 640px) {
+  .source-code {
+    background:
+      linear-gradient(90deg, var(--inset) 0, var(--inset) 2.75rem, transparent 2.75rem),
+      var(--surface);
+  }
+
+  .source-code .shiki .line {
+    padding-left: 3.25rem;
+  }
+
+  .source-code .shiki .line::before {
+    width: 2rem;
+  }
+}

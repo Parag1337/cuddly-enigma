@@ -1,0 +1,189 @@
+{
+  "generatedAt": "2026-12-14T17:03:00.939Z",
+  "network": {
+    "name": "Hardhat Local",
+    "chainId": 31337,
+    "rpcUrl": "http://127.0.0.1:8545"
+  },
+  "contract": {
+    "name": "SimpleVault",
+    "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "deploymentTxHash": "0x1a988e6d416c7b31a737c6856145fec75b55cfbc4c566978b7cfd508437783e9",
+    "deploymentBlock": 1,
+    "deploymentGasUsed": "369396",
+    "snapshotId": "0x2",
+    "compilerVersion": "0.8.39+commit.ce47f2c8",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "abi": [
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "accountBalance",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "vaultBalance",
+            "type": "uint256"
+          }
+        ],
+        "name": "Deposit",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "accountBalance",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "vaultBalance",
+            "type": "uint256"
+          }
+        ],
+        "name": "Withdrawal",
+        "type": "event"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "name": "balanceOf",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "deposit",
+        "outputs": [],
+        "stateMutability": "payable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "deposits",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "totalDeposits",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "withdraw",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "stateMutability": "payable",
+        "type": "receive"
+      }
+    ],
+    "bytecode": "0x608060405260016002553480156013575f5ffd5b50610550806100215f395ff3fe60806040526004361061004c575f3560e01c80632e1a7d4d146100a257806370a08231146100c35780637d88209714610109578063d0e30db01461011e578063fc7e286d14610126575f5ffd5b3661009e5760405162461bcd60e51b815260206004820152601a60248201527f53696d706c655661756c743a20757365206465706f736974282900000000000060448201526064015b60405180910390fd5b5f5ffd5b3480156100ad575f5ffd5b506100c16100bc366004610496565b610151565b005b3480156100ce575f5ffd5b506100f76100dd3660046104ad565b6001600160a01b03165f9081526020819052604090205490565b60405190815260200160405180910390f35b348015610114575f5ffd5b506100f760015481565b6100c16103a3565b348015610131575f5ffd5b506100f76101403660046104ad565b5f6020819052908152604090205481565b6002546001146101a35760405162461bcd60e51b815260206004820152601b60248201527f53696d706c655661756c743a207265656e7472616e742063616c6c00000000006044820152606401610095565b600280558061020e5760405162461bcd60e51b815260206004820152603160248201527f53696d706c655661756c743a207769746864726177616c206d7573742062652060448201527067726561746572207468616e207a65726f60781b6064820152608401610095565b335f90815260208190526040902054808211156102815760405162461bcd60e51b815260206004820152602b60248201527f53696d706c655661756c743a20696e73756666696369656e74206465706f736960448201526a7465642062616c616e636560a81b6064820152608401610095565b61028b82826104ee565b335f90815260208190526040812091909155600180548492906102af9084906104ee565b9091555050335f8181526020818152604091829020546001548351878152928301919091528183015290517f650fdf669e93aa6c8ff3defe2da9c12b64f1548e5e1e54e803f4c1beb6466c8e9181900360600190a26040515f90339084908381818185875af1925050503d805f8114610343576040519150601f19603f3d011682016040523d82523d5f602084013e610348565b606091505b50509050806103995760405162461bcd60e51b815260206004820181905260248201527f53696d706c655661756c743a20455448207472616e73666572206661696c65646044820152606401610095565b5050600160025550565b5f34116104095760405162461bcd60e51b815260206004820152602e60248201527f53696d706c655661756c743a206465706f736974206d7573742062652067726560448201526d61746572207468616e207a65726f60901b6064820152608401610095565b335f9081526020819052604081208054349290610427908490610507565b925050819055503460015f82825461043f9190610507565b9091555050335f8181526020818152604091829020546001548351348152928301919091528183015290517f36af321ec8d3c75236829c5317affd40ddb308863a1236d2d277a4025cccee1e9181900360600190a2565b5f602082840312156104a6575f5ffd5b5035919050565b5f602082840312156104bd575f5ffd5b81356001600160a01b03811681146104d3575f5ffd5b9392505050565b634e487b7160e01b5f52601160045260245ffd5b81810381811115610501576105016104da565b92915050565b80820180821115610501576105016104da56fea2646970667358221220d0121b1cd854476c21fe038d33aa92b8219b563ce82f798459d0e702045a1d8f64736f6c63430008270033",
+    "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\n\n/**\n * @title SimpleVault\n * @notice An educational ETH vault for EtherSim, a local Ethereum laboratory.\n * @dev Implements Checks-Effects-Interactions and a minimal reentrancy guard.\n *      This contract is intentionally small so every line can be explained.\n */\ncontract SimpleVault {\n    /// @notice ETH deposited by each account, denominated in wei.\n    mapping(address => uint256) public deposits;\n\n    /// @notice Sum of every account's deposited balance.\n    uint256 public totalDeposits;\n\n    /// @dev 1 = unlocked, 2 = locked. Starts unlocked.\n    uint256 private _lockStatus = 1;\n\n    /// @notice Emitted after a successful deposit.\n    /// @param account The depositor (msg.sender).\n    /// @param amount The ETH amount deposited, in wei.\n    /// @param accountBalance The depositor's balance after the deposit.\n    /// @param vaultBalance The vault's total deposits after the deposit.\n    event Deposit(\n        address indexed account,\n        uint256 amount,\n        uint256 accountBalance,\n        uint256 vaultBalance\n    );\n\n    /// @notice Emitted after a successful withdrawal.\n    /// @param account The withdrawer (msg.sender).\n    /// @param amount The ETH amount withdrawn, in wei.\n    /// @param accountBalance The withdrawer's balance after the withdrawal.\n    /// @param vaultBalance The vault's total deposits after the withdrawal.\n    event Withdrawal(\n        address indexed account,\n        uint256 amount,\n        uint256 accountBalance,\n        uint256 vaultBalance\n    );\n\n    /// @dev Prevents a contract from calling withdraw() again while it is executing.\n    modifier nonReentrant() {\n        require(_lockStatus == 1, \"SimpleVault: reentrant call\");\n        _lockStatus = 2;\n        _;\n        _lockStatus = 1;\n    }\n\n    /**\n     * @notice Deposit ETH into the caller's vault balance.\n     * @dev msg.value is the ETH attached to the call. It must be greater than zero.\n     */\n    function deposit() external payable {\n        require(msg.value > 0, \"SimpleVault: deposit must be greater than zero\");\n\n        // Effects: update accounting before any external interaction.\n        deposits[msg.sender] += msg.value;\n        totalDeposits += msg.value;\n\n        emit Deposit(\n            msg.sender,\n            msg.value,\n            deposits[msg.sender],\n            totalDeposits\n        );\n    }\n\n    /**\n     * @notice Withdraw ETH from the caller's own vault balance.\n     * @param amount The amount to withdraw, in wei.\n     * @dev Follows Checks-Effects-Interactions and is protected against reentrancy.\n     */\n    function withdraw(uint256 amount) external nonReentrant {\n        require(amount > 0, \"SimpleVault: withdrawal must be greater than zero\");\n\n        // Checks: a caller can only withdraw their own deposits.\n        uint256 accountBalance = deposits[msg.sender];\n        require(\n            amount <= accountBalance,\n            \"SimpleVault: insufficient deposited balance\"\n        );\n\n        // Effects: commit accounting before sending ETH.\n        deposits[msg.sender] = accountBalance - amount;\n        totalDeposits -= amount;\n\n        emit Withdrawal(msg.sender, amount, deposits[msg.sender], totalDeposits);\n\n        // Interaction: send ETH last.\n        (bool success, ) = payable(msg.sender).call{value: amount}(\"\");\n        require(success, \"SimpleVault: ETH transfer failed\");\n    }\n\n    /// @notice Read the deposited balance for any account.\n    function balanceOf(address account) external view returns (uint256) {\n        return deposits[account];\n    }\n\n    /// @dev Reject plain ETH transfers so every deposit goes through deposit().\n    receive() external payable {\n        revert(\"SimpleVault: use deposit()\");\n    }\n}\n"
+  },
+  "accounts": {
+    "deployer": {
+      "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "privateKey": "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
+    },
+    "users": [
+      {
+        "id": "alice",
+        "name": "Alice",
+        "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "privateKey": "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d"
+      },
+      {
+        "id": "bob",
+        "name": "Bob",
+        "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "privateKey": "0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a"
+      },
+      {
+        "id": "charlie",
+        "name": "Charlie",
+        "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "privateKey": "0x7c852118294e51e653712a81e05800f419141751be58f605c371e15141b007a6"
+      }
+    ]
+  }
+}

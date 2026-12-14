@@ -1,0 +1,23 @@
+{
+  "name": "ethersim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EtherSim — an Ethereum smart contract simulator and educational laboratory",
+  "workspaces": [
+    "contracts",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "node scripts/start-dev.mjs",
+    "dev:frontend": "npm --workspace frontend run dev",
+    "chain": "npm --workspace contracts run node",
+    "deploy": "npm --workspace contracts run deploy",
+    "test": "npm --workspace contracts test",
+    "build": "npm --workspace frontend run build",
+    "typecheck": "npm --workspace frontend run typecheck",
+    "preview": "npm --workspace frontend run preview"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
